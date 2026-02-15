@@ -992,7 +992,10 @@ while running:
         # Convert to Gs (1 G = 9.81 m/s^2)
         # We ignore Gs if we just landed (prevent frame 1 spike)
         if state["alt_sim"] > 0:
-            state["g_force"] = np.sqrt(ax_felt**2 + ay_felt**2) / 9.81
+            if state["alt_sim"] < 100:
+                state["g_force"] = 1.0
+            else:
+                state["g_force"] = math.sqrt(ax_felt**2 + ay_felt**2) / 9.81
         else:
             state["g_force"] = 0
 
@@ -1196,11 +1199,11 @@ while running:
                 draw_fireball(capsule_rect, state["temp"])
 
 
-        draw_text(f"Altitude: {int(state['alt_sim'])} m", 20, 20)
+        draw_text(f"Altitude: {int(state['alt_sim'] / 1000)} km", 20, 20)
         draw_text(f"Temp_surface: {int(state['Ts'] ) } K", 20, 50)
         draw_text(f"Shield mass: {state['ms']:.1f} kg", 20, 80)
-        draw_text(f"Speed x: {state['vx_sim']:.1f} m/s", 20, 110)
-        draw_text(f"Speed y: {state['vy_sim']:.1f} m/s", 20, 140)
+        draw_text(f"Speed: {np.sqrt(state['vx_sim']**2 + state["vy_sim"]**2):.1f} m/s", 20, 110)
+
         draw_text(f"Time(s): {state['t_sim']:.1f} s", 20, 170)
 
         angle_display = angle_deg % 360
