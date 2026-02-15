@@ -1202,7 +1202,8 @@ while running:
         draw_text(f"Altitude: {int(state['alt_sim'] / 1000)} km", 20, 20)
         draw_text(f"Temp_surface: {int(state['Ts'] ) } K", 20, 50)
         draw_text(f"Shield mass: {state['ms']:.1f} kg", 20, 80)
-        draw_text(f"Speed: {np.sqrt(state['vx_sim']**2 + state["vy_sim"]**2):.1f} m/s", 20, 110)
+        draw_text(f" Absolute Speed: {np.sqrt(state['vx_sim']**2 + state["vy_sim"]**2):.1f} m/s", 20, 110)
+        draw_text(f" Relative Speed: {np.sqrt(state['vx_rel']**2 + state["vy_rel"]**2):.1f} m/s", 20, 140)
 
         draw_text(f"Time(s): {state['t_sim']:.1f} s", 20, 170)
 
@@ -1234,7 +1235,6 @@ while running:
         draw_text(f"Angle: {state['angle']:.1f}°", 20, 240)
 
 
-        pygame.draw.circle(screen, (255,0,0), (CX, CY), 3)
         
         if state["landed"]:
             crash_text = big_font.render("Landed", True, (255, 80, 80))
